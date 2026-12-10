@@ -47,4 +47,39 @@ class FunListTest {
         FunList list = new Cons(-2, new Cons(0, new Cons(7, new Cons(7))));
         assertEquals("(-2 0 7 7)", list.toString());
     }
+
+    @Test
+    void appendWithEmpty() {
+        FunList list = new Cons(1, new Cons(2));
+        FunList resultFromEmpty = Empty.instance().append(list);
+        FunList resultToList = list.append(Empty.instance());
+
+        assertEquals("(1 2)", resultFromEmpty.toString());
+        assertEquals("(1 2)", resultToList.toString());
+        assertSame(list, resultFromEmpty);
+    }
+
+    @Test
+    void insertInOrderAtBeginning() {
+        FunList list = new Cons(2, new Cons(4));
+        FunList result = list.insertInOrder(1);
+        assertEquals("(1 2 4)", result.toString());
+    }
+
+    @Test
+    void insertInOrderInMiddleOrEnd() {
+        FunList list = new Cons(2, new Cons(4));
+        FunList resultMiddle = list.insertInOrder(3);
+        FunList resultEnd = list.insertInOrder(5);
+
+        assertEquals("(2 3 4)", resultMiddle.toString());
+        assertEquals("(2 4 5)", resultEnd.toString());
+    }
+
+    @Test
+    void sortWithDuplicateValues() {
+        FunList list = new Cons(3, new Cons(1, new Cons(3, new Cons(2))));
+        FunList sorted = list.sort();
+        assertEquals("(1 2 3 3)", sorted.toString());
+    }
 }
